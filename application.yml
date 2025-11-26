@@ -1,0 +1,40 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:emsdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+    metrics:
+      export:
+        prometheus:
+          enabled: true
+
+info:
+  app:
+    name: Employee Management System
+    version: 0.1
+
+
+
+app:
+  jwt:
+    secret-key: RjhhM3dKdTc4bGt1NkJrOTk3M24xY2d2M2VzNTZoOGc= # MUST be a strong, base64-encoded secret
+    expiration-ms: 3600000  # 1 hour
+    issuer: MySecureAPI
+    public-urls:
+      - /auth/**
+      - /actuator/**
